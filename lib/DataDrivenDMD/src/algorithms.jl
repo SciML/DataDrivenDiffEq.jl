@@ -310,7 +310,8 @@ function (x::FBDMD)(X::AbstractArray{T}, Y::AbstractArray{T}) where {T}
     return (eigen(Ã), _EMPTY_MATRIX)
 end
 
-function (x::FBDMD)(X::AbstractArray{T}, Y::AbstractArray{T}, U::AbstractArray{T}) where {T}
-    @warn "FBDMD does not support exegenous signals without input matrix. Using DMDSVD."
+function (x::FBDMD)(X::AbstractArray, Y::AbstractArray, U::AbstractArray)
+    isempty(U) && return x(X, Y)
+    @warn "FBDMD does not support exogenous signals without input matrix. Using DMDSVD."
     return x.alg(X, Y, U)
 end

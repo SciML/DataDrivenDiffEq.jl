@@ -21,7 +21,7 @@ rng = StableRNG(42)
 
     ddprob = DataDrivenProblem(sol_cont, U = U, use_interpolation = true)
 
-    for alg in [DMDPINV(); DMDSVD(); TOTALDMD(3, DMDPINV())]
+    for alg in [DMDPINV(); DMDSVD(); TOTALDMD(3, DMDPINV()); FBDMD()]
         res = solve(ddprob, alg, options = DataDrivenCommonOptions(digits = 1))
         koopman_res = first(get_results(res))
         @test r2(res) >= 0.95
@@ -41,7 +41,7 @@ end
 
     ddprob = DiscreteDataDrivenProblem(X, t = 1:5, U = U)
 
-    for alg in [DMDPINV(); DMDSVD(); TOTALDMD(2, DMDPINV())]
+    for alg in [DMDPINV(); DMDSVD(); TOTALDMD(2, DMDPINV()); FBDMD()]
         res = solve(ddprob, alg, control_input = B)
         koopman_result = first(get_results(res))
         @test r2(res) ≈ 0.95 atol = 5.0e-1
