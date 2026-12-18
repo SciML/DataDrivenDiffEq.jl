@@ -31,7 +31,7 @@ rng = StableRNG(42)
     @variables u[1:2] y[1:1] t
     Ψ = Basis([u; u[1]^2; y], u, controls = y, iv = t)
 
-    for alg in [DMDPINV(); DMDSVD(); TOTALDMD()]
+    for alg in [DMDPINV(); DMDSVD(); TOTALDMD(); FBDMD()]
         res = solve(prob, Ψ, alg, options = DataDrivenCommonOptions(digits = 1))
         koopman_res = first(get_results(res))
         @test r2(res) ≈ 0.95 atol = 5.0e-2
@@ -63,7 +63,7 @@ end
 
     Ψ = Basis([u[1]; u[1]^2; u[2] - u[1]^2; y], u, controls = y, iv = t)
 
-    for alg in [DMDPINV(); DMDSVD(); TOTALDMD()]
+    for alg in [DMDPINV(); DMDSVD(); TOTALDMD(); FBDMD()]
         res = solve(prob, Ψ, alg, options = DataDrivenCommonOptions(digits = 1))
         koopman_res = first(get_results(res))
         @test r2(res) ≈ 0.95 atol = 5.0e-2
