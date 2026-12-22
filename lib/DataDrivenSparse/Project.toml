@@ -1,7 +1,7 @@
 name = "DataDrivenSparse"
 uuid = "5b588203-7d8b-4fab-a537-c31a7f73f46b"
 authors = ["JuliusMartensen <julius.martensen@gmail.com>"]
-version = "0.2.3"
+version = "0.2.4"
 
 [deps]
 CommonSolve = "38540f10-b2f7-11e9-35d8-d573e4eb0ff2"
@@ -18,9 +18,9 @@ StatsAPI = "82ae8749-77ed-4fe6-ae5f-f523153014b0"
 DataDrivenDiffEq = {path = "../.."}
 
 [compat]
-CommonSolve = "0.2"
+CommonSolve = "0.2.7"
 DataDrivenDiffEq = "1.15"
-DocStringExtensions = "0.9"
+DocStringExtensions = "0.9.5"
 LinearAlgebra = "1.10"
 ModelingToolkitBase = "1.30"
 OrdinaryDiffEq = "7"
@@ -31,7 +31,7 @@ Random = "1.10"
 SafeTestsets = "0.1"
 StableRNGs = "1"
 Statistics = "1.10"
-StatsAPI = "1"
+StatsAPI = "1.8"
 SciMLPublic = "1"
 StatsBase = "0.34"
 Symbolics = "7.37"

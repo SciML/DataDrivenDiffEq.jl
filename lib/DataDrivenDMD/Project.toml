@@ -1,7 +1,7 @@
 name = "DataDrivenDMD"
 uuid = "3c9adf31-5280-42ff-b439-b71cc6b07807"
 authors = ["JuliusMartensen <julius.martensen@gmail.com>"]
-version = "0.1.8"
+version = "0.1.9"
 
 [deps]
 CommonSolve = "38540f10-b2f7-11e9-35d8-d573e4eb0ff2"
@@ -16,9 +16,9 @@ StatsAPI = "82ae8749-77ed-4fe6-ae5f-f523153014b0"
 DataDrivenDiffEq = {path = "../.."}
 
 [compat]
-CommonSolve = "0.2"
+CommonSolve = "0.2.7"
 DataDrivenDiffEq = "1.15"
-DocStringExtensions = "0.9"
+DocStringExtensions = "0.9.5"
 LinearAlgebra = "1.10"
 OrdinaryDiffEq = "7"
 OrdinaryDiffEqFunctionMap = "2"
@@ -27,7 +27,7 @@ Parameters = "0.13"
 SafeTestsets = "0.1"
 StableRNGs = "1"
 Statistics = "1.10"
-StatsAPI = "1"
+StatsAPI = "1.8"
 SciMLPublic = "1"
 SciMLBase = "3"
 Symbolics = "7.37"
