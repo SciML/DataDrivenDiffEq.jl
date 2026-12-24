@@ -30,7 +30,7 @@ rng = StableRNG(42)
         @variables u[1:2]
         Ψ = Basis([u; u[1]^2], u)
 
-        for alg in [DMDPINV(); DMDSVD(); TOTALDMD()]
+        for alg in [DMDPINV(); DMDSVD(); TOTALDMD(); FBDMD()]
             res = solve(prob, Ψ, alg, options = DataDrivenCommonOptions(digits = 1))
             @test get_parameter_values(res.basis) ≈ [-0.8, -0.7, 0.6]
             @test loglikelihood(res) >= 1700.0
@@ -58,7 +58,7 @@ end
 
     Ψ = Basis([u[1]; u[1]^2; u[2] - u[1]^2], u)
 
-    for alg in [DMDPINV(); DMDSVD(); TOTALDMD()]
+    for alg in [DMDPINV(); DMDSVD(); TOTALDMD(); FBDMD()]
         res = solve(prob, Ψ, alg, options = DataDrivenCommonOptions(digits = 2))
         @test get_parameter_values(res.basis) ≈ [-0.8, 0.63, -0.7] atol = 5.0e-2
         @test loglikelihood(res) >= 50.0
