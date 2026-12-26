@@ -21,12 +21,17 @@ itp = itp_method(u, t)
 itp(t[2])
 ```
 """
-struct InterpolationMethod{T} <: AbstractInterpolationMethod
-    itp::T
-    args::Any
+struct InterpolationMethod{T, F, A <: Tuple} <: AbstractInterpolationMethod
+    itp::F
+    args::A
 
-    function InterpolationMethod(itp, args...)
-        return new{typeof(itp)}(itp, args)
+    function InterpolationMethod(itp::F, args...) where {F}
+        return new{F, F, typeof(args)}(itp, args)
+    end
+
+    function InterpolationMethod(itp::Type{F}, args...) where {F}
+        # Preserve dispatch on InterpolationMethod{typeof(itp)} while storing the type object.
+        return new{typeof(itp), Type{F}, typeof(args)}(itp, args)
     end
 end
 
