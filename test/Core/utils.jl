@@ -3,6 +3,17 @@ using DataDrivenDiffEq: collocate_data
 using DataInterpolations: CubicSpline, LinearInterpolation, QuadraticInterpolation
 using LinearAlgebra
 
+@testset "InterpolationMethod inference" begin
+    t = collect(0.0:5.0)
+    u = @. 1 + 2t
+    linear = InterpolationMethod(LinearInterpolation)
+    spline = InterpolationMethod(BSplineInterpolation, 3, :Average)
+
+    @test linear isa InterpolationMethod{typeof(LinearInterpolation)}
+    @test (@inferred linear(u, t))(2.5) ≈ 6.0
+    @test (@inferred spline(u, t)).(t) ≈ u
+end
+
 @testset "DataInterpolations reexports" begin
     t = collect(0.0:1.0:5.0)
     model(t, p) = @. p[1] + p[2] * t
