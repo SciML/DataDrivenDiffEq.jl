@@ -42,6 +42,13 @@ using Test
         # expected runtime dispatch due to the abstract field type design choice
     end
 
+    @testset "Interpolation method type stability" begin
+        t = collect(0.0:5.0)
+        u = 1 .+ 2 .* t
+        method = InterpolationMethod(BSplineInterpolation, 3, :Average)
+        @test_opt target_modules = (DataDrivenDiffEq,) method(u, t)
+    end
+
     @testset "Internal constructor type stability" begin
         # Test the internal type-stable constructor directly
         X = rand(2, 10)
