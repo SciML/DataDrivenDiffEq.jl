@@ -100,6 +100,21 @@ using ModelingToolkitBase: get_iv
     end
 end
 
+@testset "Symbolic deduplication" begin
+    @variables x y
+    rhs = Num[x, y, x, y^2, y, x^1]
+    @test isnothing(DataDrivenDiffEq._unique_symbolics!(rhs))
+    @test isequal(rhs, Num[x, y, y^2])
+
+    rhs = Num[sin(x)^2 + cos(x)^2, 1, sin(x)^2 + cos(x)^2]
+    @test isnothing(DataDrivenDiffEq._unique_symbolics!(rhs, true))
+    @test isequal(rhs, Num[1, 1])
+
+    empty_rhs = Num[]
+    @test isnothing(DataDrivenDiffEq._unique_symbolics!(empty_rhs))
+    @test isempty(empty_rhs)
+end
+
 @testset "Basis Manipulation" begin
     @parameters w[1:2] t
     @variables u(t)[1:3]
