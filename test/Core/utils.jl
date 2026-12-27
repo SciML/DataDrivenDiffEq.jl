@@ -83,3 +83,21 @@ end
         @test x̂ ≈ x atol = 1.0e-1 rtol = 1.0e-1
     end
 end
+
+@testset "Multichannel kernel collocation" begin
+    for T in (Float32, Float64)
+        t = collect(range(zero(T), T(2); length = 101)) .^ 2 ./ 2
+        u = permutedims(hcat(1 .+ 2 .* t, 3 .- t, t .^ 2))
+        du = permutedims(hcat(fill(T(2), length(t)), fill(T(-1), length(t)), 2 .* t))
+
+        for kernel in (GaussianKernel(), EpanechnikovKernel())
+            du_est, u_est, t_est = collocate_data(u, t, kernel)
+            @test du_est ≈ du
+            @test u_est[1:2, :] ≈ u[1:2, :]
+            @test t_est === t
+        end
+    end
+
+    @test_throws BoundsError collocate_data(zeros(1, 0), Float64[], GaussianKernel())
+    @test_throws SingularException collocate_data(ones(1, 3), [0.0, 1.0, 2.0], QuarticKernel())
+end
