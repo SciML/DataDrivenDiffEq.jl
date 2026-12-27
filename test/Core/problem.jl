@@ -127,6 +127,27 @@ end
     end
 end
 
+@testset "Problem basis parameter count" begin
+    @variables x
+    @parameters a w[1:2]
+    data = reshape([0.25, 0.5], 1, :)
+
+    for (basis, values, expected) in (
+            (Basis([a * x], [x]; parameters = [a]), [2.0], 2 .* data),
+            (Basis([w[1] * x + w[2]], [x]; parameters = collect(w)), [2.0, 3.0], 2 .* data .+ 3),
+        )
+        feature = similar(data)
+        incomplete = DirectDataDrivenProblem(data, data; p = values[1:(end - 1)])
+        @test_throws DimensionMismatch basis(incomplete)
+        @test_throws DimensionMismatch basis(feature, incomplete)
+
+        complete = DirectDataDrivenProblem(data, data; p = values)
+        @test basis(complete) == expected
+        basis(feature, complete)
+        @test feature == expected
+    end
+end
+
 @testset "DataDrivenDataset" begin
     p1 = ContinuousDataDrivenProblem(X, t)
     p2 = ContinuousDataDrivenProblem(X, t, DX = DX)
