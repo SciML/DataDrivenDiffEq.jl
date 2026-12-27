@@ -63,3 +63,18 @@ end
     @test r2(res) >= 0.95
     @test rss(res) <= 1.0e-5
 end
+
+@testset "Continuous problem with unused source parameters" begin
+    @variables t x(t)
+    X = reshape(collect(range(0.1, 1.0; length = 20)), 1, :)
+    problem = ContinuousDataDrivenProblem(X, X; p = [2.0, 3.0])
+    basis = Basis([x], [x]; iv = t)
+    options = SymbolicRegression.Options(
+        operators = SymbolicRegression.OperatorEnum(1 => (), 2 => (+, *)),
+        deterministic = true, seed = 42, save_to_file = false,
+        verbosity = 0, progress = false
+    )
+    result = solve(problem, basis, EQSearch(eq_options = options))
+    @test DataDrivenDiffEq.is_converged(result)
+    @test rss(result) <= 1.0e-12
+end
