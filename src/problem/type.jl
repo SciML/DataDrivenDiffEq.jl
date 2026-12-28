@@ -403,9 +403,19 @@ function Base.getindex(p::AbstractDataDrivenProblem, i = :, j = :)
     )
 end
 
+function _basis_problem_args(b::Basis, p::AbstractDataDrivenProblem)
+    X, ps, t, U = get_oop_args(p)
+    required = get_f(b).required_parameters
+    supplied = length(ps)
+    supplied >= required || throw(
+        DimensionMismatch(lazy"The basis requires $required parameter values, but the problem supplies $supplied. Pass the numeric values as `p` when constructing the problem.")
+    )
+    return X, ps, t, U
+end
+
 function (b::Basis{<:Any, <:Any})(p::AbstractDataDrivenProblem{<:Any, <:Any, <:Any})
     f = get_f(b)
-    return _apply_vec_function(f, get_implicit_data(p), get_oop_args(p)...)
+    return _apply_vec_function(f, get_implicit_data(p), _basis_problem_args(b, p)...)
 end
 
 function (b::Basis{<:Any, <:Any})(
@@ -413,7 +423,7 @@ function (b::Basis{<:Any, <:Any})(
         p::AbstractDataDrivenProblem{<:Any, <:Any, <:Any}
     )
     f = get_f(b)
-    return _apply_vec_function!(f, res, get_implicit_data(p), get_oop_args(p)...)
+    return _apply_vec_function!(f, res, get_implicit_data(p), _basis_problem_args(b, p)...)
 end
 
 # Check for nans, inf etc
