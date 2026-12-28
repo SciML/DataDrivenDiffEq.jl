@@ -26,6 +26,22 @@ X = rand(rng, 2, 50)
     @test rss(res) <= 1.0e-5
 end
 
+@testset "Direct problem with unused basis parameter" begin
+    @variables x a b
+    X = reshape(collect(range(0.1, 1.0; length = 20)), 1, :)
+    problem = DirectDataDrivenProblem(X, 2 .* X; p = [2.0])
+    basis = Basis([a * x], [x]; parameters = [a, b])
+    options = SymbolicRegression.Options(
+        operators = SymbolicRegression.OperatorEnum(1 => (), 2 => (+, *)),
+        deterministic = true, seed = 42, save_to_file = false,
+        verbosity = 0, progress = false
+    )
+    result = solve(problem, basis, EQSearch(eq_options = options))
+    @test DataDrivenDiffEq.is_converged(result)
+    @test rss(result) <= 1.0e-12
+    @test first(get_parameter_values(get_basis(result))) == 2.0
+end
+
 @testset "Univariate" begin
     alg = DataDrivenSR.EQSearch(
         eq_options = SymbolicRegression.Options(
