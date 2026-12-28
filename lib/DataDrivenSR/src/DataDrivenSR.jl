@@ -207,8 +207,8 @@ function convert_to_basis(paretofrontier, prob)
     ps_ = parameters(basis)
     @unpack p = problem
 
-    p_new = map(eachindex(ps_)) do i
-        Num(setdefault(ps_[i], p[i]))
+    p_new = map(zip(ps_, p)) do (symbol, value)
+        Num(setdefault(symbol, value))
     end
 
     return Basis(
