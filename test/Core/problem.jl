@@ -129,7 +129,7 @@ end
 
 @testset "Problem basis parameter count" begin
     @variables x
-    @parameters a w[1:2]
+    @parameters a b w[1:2]
     data = reshape([0.25, 0.5], 1, :)
 
     for (basis, values, expected) in (
@@ -145,6 +145,29 @@ end
         @test basis(complete) == expected
         basis(feature, complete)
         @test feature == expected
+    end
+
+    for (basis, values, expected) in (
+            (Basis([a * x], [x]; parameters = [a, b]), [2.0], 2 .* data),
+            (Basis([x], [x]; parameters = [a]), Float64[], data),
+            (Basis([w[1] * x], [x]; parameters = collect(w)), [2.0], 2 .* data),
+        )
+        problem = DirectDataDrivenProblem(data, data; p = values)
+        feature = similar(data)
+        @test basis(problem) == expected
+        basis(feature, problem)
+        @test feature == expected
+    end
+
+    for basis in (
+            Basis([b * x], [x]; parameters = [a, b]),
+            Basis([w[2] * x], [x]; parameters = collect(w)),
+        )
+        problem = DirectDataDrivenProblem(data, data; p = [2.0])
+        feature = fill(-1.0, size(data))
+        @test_throws DimensionMismatch basis(problem)
+        @test_throws DimensionMismatch basis(feature, problem)
+        @test feature == fill(-1.0, size(data))
     end
 end
 

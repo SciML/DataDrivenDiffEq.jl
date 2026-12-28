@@ -1,6 +1,7 @@
 struct DataDrivenFunction{IMPL, CTRLS, F1, F2} <: AbstractDataDrivenFunction{IMPL, CTRLS}
     f_oop::F1
     f_iip::F2
+    required_parameters::Int
 end
 
 function DataDrivenFunction(
@@ -9,6 +10,8 @@ function DataDrivenFunction(
     )
     _is_implicit = !isempty(implicits)
     _is_controlled = !isempty(controls)
+    variables = Set(Iterators.flatten(Symbolics.get_variables(value(eq)) for eq in rhs))
+    required_parameters = something(findlast(in(variables), value.(parameters)), 0)
 
     if !eval_expression
         f_oop,
@@ -33,7 +36,8 @@ function DataDrivenFunction(
 
     return DataDrivenFunction{_is_implicit, _is_controlled, typeof(f_oop), typeof(f_iip)}(
         f_oop,
-        f_iip
+        f_iip,
+        required_parameters
     )
 end
 

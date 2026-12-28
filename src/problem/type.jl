@@ -405,7 +405,7 @@ end
 
 function _basis_problem_args(b::Basis, p::AbstractDataDrivenProblem)
     X, ps, t, U = get_oop_args(p)
-    required = length(parameters(b))
+    required = get_f(b).required_parameters
     supplied = length(ps)
     supplied >= required || throw(
         DimensionMismatch(lazy"The basis requires $required parameter values, but the problem supplies $supplied. Pass the numeric values as `p` when constructing the problem.")
