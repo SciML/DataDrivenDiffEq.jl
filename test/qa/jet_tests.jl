@@ -12,6 +12,13 @@ using Test
 # (like problem type dispatch) rather than actual bugs.
 
 @testset "JET Static Analysis" begin
+    @testset "Basis deduplication type stability" begin
+        @variables x y
+        @test_opt target_modules = (DataDrivenDiffEq,) DataDrivenDiffEq._unique_symbolics!(
+            Num[x, y, x]
+        )
+    end
+
     @testset "Basis generator type stability" begin
         # Test basis generators with concrete types
         # These should be fully type-stable as they don't involve symbolic computation

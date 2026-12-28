@@ -521,12 +521,7 @@ end
 ## Interfacing && merging
 
 function _unique_symbolics!(b::AbstractVector{Num}, simplify_eqs::Bool = false)
-    idx = zeros(Bool, length(b))
-    for i in 1:length(b), j in (i + 1):length(b)
-        idx[i] && continue
-        idx[j] |= isequal(b[i], b[j])
-    end
-    deleteat!(b, idx)
+    unique!(identity, b)
     simplify_eqs && map!(simplify, b, b)
     return
 end
