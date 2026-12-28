@@ -12,25 +12,75 @@ function DataDrivenDiffEq.get_fit_targets(
     @assert size(DX, 1) == size(X, 1) "$(A) needs equal number of observed states and differentials for continuous problems!"
 
     Θ = basis(prob)
+    Ỹ = similar(Θ)
+    jac = jacobian(basis)
+    controls = is_controlled(basis) ? (U,) : ()
+
+    _lift_derivatives!(Ỹ, basis, jac, X, DX, p, t, controls)
+    return Θ, Ỹ, DX
+end
+
+function _lift_derivatives!(Y, basis, jac, X, DX, p, t, controls)
+    return _lift_derivatives_oop!(Y, jac, length(basis), X, DX, p, t, controls)
+end
+
+function _lift_derivatives!(
+        Y::Matrix{T}, basis::Basis{false}, jac, X::Matrix{T}, DX::Matrix{T},
+        p, t::AbstractVector{T}, controls::Union{Tuple{}, Tuple{Matrix{T}}}
+    ) where {T <: Union{Float32, Float64}}
     n_x = size(X, 1)
     n_t = length(basis)
-
-    jac = let n_x = n_x, n_t = n_t, f = jacobian(basis)
-        (args...) -> reshape(f(args...), n_t, n_x)
+    if !isconcretetype(T) || n_x != length(DataDrivenDiffEq.states(basis))
+        return _lift_derivatives_oop!(Y, jac, n_t, X, DX, p, t, controls)
     end
+    J = JacobianWorkspace(Matrix{T}(undef, n_t, n_x), true)
+    return _lift_derivatives_iip!(Y, J, jac, X, DX, p, t, controls)
+end
 
-    Ỹ = similar(Θ)
+function _lift_derivatives_oop!(Y, jac, n_t, X, DX, p, t, controls, indices = axes(DX, 2))
+    for i in indices
+        u = map(U -> U[:, i], controls)
+        J = reshape(jac(X[:, i], p, t[i], u...), n_t, size(X, 1))
+        Y[:, i] .= J * DX[:, i]
+    end
+    return Y
+end
 
-    if is_controlled(basis)
-        foreach(axes(DX, 2)) do i
-            Ỹ[:, i] .= jac(X[:, i], p, t[i], U[:, i]) * DX[:, i]
-        end
+mutable struct JacobianWorkspace{T} <: AbstractVector{T}
+    values::Matrix{T}
+    compatible::Bool
+end
+
+Base.size(J::JacobianWorkspace) = (length(J.values),)
+Base.getindex(J::JacobianWorkspace, i::Int) = J.values[i]
+
+function Base.setindex!(J::JacobianWorkspace{T}, value, i::Int) where {T}
+    if value isa Union{T, Int}
+        J.values[i] = value
     else
-        foreach(axes(DX, 2)) do i
-            Ỹ[:, i] .= jac(X[:, i], p, t[i]) * DX[:, i]
-        end
+        J.compatible = false
     end
-    return Θ, Ỹ, DX
+    return J
+end
+
+function _lift_derivatives_iip!(Y, J, jac, X, DX, p, t, controls)
+    x = similar(X, size(X, 1))
+    u = map(U -> similar(U, size(U, 1)), controls)
+    for i in axes(DX, 2)
+        copyto!(x, view(X, :, i))
+        for (buf, U) in zip(u, controls)
+            copyto!(buf, view(U, :, i))
+        end
+        jac(J, x, p, t[i], u...)
+        # Use the allocating Jacobian when its entries require different arithmetic.
+        if !J.compatible
+            return _lift_derivatives_oop!(
+                Y, jac, size(J.values, 1), X, DX, p, t, controls, i:lastindex(DX, 2)
+            )
+        end
+        mul!(view(Y, :, i), J.values, view(DX, :, i))
+    end
+    return Y
 end
 
 function DataDrivenDiffEq.get_fit_targets(

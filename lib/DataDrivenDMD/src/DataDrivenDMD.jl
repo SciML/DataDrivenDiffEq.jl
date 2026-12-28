@@ -12,7 +12,7 @@ using SciMLPublic: @public
 using Statistics: mean
 using StatsAPI: StatsAPI, r2
 
-using LinearAlgebra: Diagonal, Eigen, eigen, svd
+using LinearAlgebra: Diagonal, Eigen, eigen, mul!, svd
 
 const _EMPTY_MATRIX = Matrix(undef, 0, 0)
 
