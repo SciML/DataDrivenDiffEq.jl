@@ -54,7 +54,7 @@ Parameters:
    p₄ : -1.0
    p₅ : -1.0
    p₆ : 1.0
-   p₇ : -2.7</code></pre><p><img src="https://raw.githubusercontent.com/SciML/DataDrivenDiffEq.jl/master/LorenzResult.png" alt/></p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/SciML/DataDrivenDiffEq.jl/blob/db209bc983bfce02f89d05b60c25263e784766d9/src/DataDrivenDiffEq.jl#L1">source</a></section></details></article><p>The methods in this package take in data and return the model which generated the data. A known model is not required as input. These methods can estimate equation-free and equation-based models for discrete, continuous differential equations or direct mappings.</p><p>There are two main types of estimation, depending on if you need the result to be human-understandable:</p><ul><li>Structural identification - returns a human-readable result in symbolic form.</li><li>Structural estimation - returns a function that predicts the derivative and generates a correct time series, but is not necessarily human-readable.</li></ul><p>A quick-start example:</p><pre><code class="language-julia hljs">using DataDrivenDiffEq
+   p₇ : -2.7</code></pre><p><img src="https://raw.githubusercontent.com/SciML/DataDrivenDiffEq.jl/master/LorenzResult.png" alt/></p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/SciML/DataDrivenDiffEq.jl/blob/2db0de0427447caab542e14dbc31763b761a273c/src/DataDrivenDiffEq.jl#L1">source</a></section></details></article><p>The methods in this package take in data and return the model which generated the data. A known model is not required as input. These methods can estimate equation-free and equation-based models for discrete, continuous differential equations or direct mappings.</p><p>There are two main types of estimation, depending on if you need the result to be human-understandable:</p><ul><li>Structural identification - returns a human-readable result in symbolic form.</li><li>Structural estimation - returns a function that predicts the derivative and generates a correct time series, but is not necessarily human-readable.</li></ul><p>A quick-start example:</p><pre><code class="language-julia hljs">using DataDrivenDiffEq
 using ModelingToolkit
 using OrdinaryDiffEq
 using DataDrivenSparse
@@ -97,7 +97,7 @@ Pkg.add(&quot;DataDrivenDMD&quot;)</code></pre><h3 id="Sparse-Regression"><a cla
 Pkg.add(&quot;DataDrivenSparse&quot;)</code></pre><h3 id="Symbolic-Regression"><a class="docs-heading-anchor" href="#Symbolic-Regression">Symbolic Regression</a><a id="Symbolic-Regression-1"></a><a class="docs-heading-anchor-permalink" href="#Symbolic-Regression" title="Permalink"></a></h3><p>Uses SymbolicRegression.jl to find a suitable set of equations to match the data.</p><p>To use this functionality, install <a href="libs/datadrivensr/symbolic_regression/#DataDrivenSR">DataDrivenSR</a> via:</p><pre><code class="language-julia hljs">using Pkg
 Pkg.add(&quot;DataDrivenSR&quot;)</code></pre><h2 id="Contributing"><a class="docs-heading-anchor" href="#Contributing">Contributing</a><a id="Contributing-1"></a><a class="docs-heading-anchor-permalink" href="#Contributing" title="Permalink"></a></h2><ul><li><p>Please refer to the <a href="https://github.com/SciML/ColPrac">SciML ColPrac: Contributor&#39;s Guide on Collaborative Practices for Community Packages</a> for guidance on PRs, issues, and other matters relating to contributing to SciML.</p></li><li><p>See the <a href="https://github.com/SciML/SciMLStyle">SciML Style Guide</a> for common coding practices and other style decisions.</p></li><li><p>There are a few community forums:</p><ul><li>The #diffeq-bridged and #sciml-bridged channels in the <a href="https://julialang.org/slack/">Julia Slack</a>. You can message @AlCap23 to start a discussion.</li><li>The #diffeq-bridged and #sciml-bridged channels in the <a href="https://julialang.zulipchat.com/#narrow/stream/279055-sciml-bridged">Julia Zulip</a></li><li>On the <a href="https://discourse.julialang.org">Julia Discourse forums</a></li><li>See also <a href="https://sciml.ai/community/">SciML Community page</a></li></ul></li></ul><h2 id="Reproducibility"><a class="docs-heading-anchor" href="#Reproducibility">Reproducibility</a><a id="Reproducibility-1"></a><a class="docs-heading-anchor-permalink" href="#Reproducibility" title="Permalink"></a></h2><details><summary>The documentation of this SciML package was built using these direct dependencies,</summary><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr32"><span class="sgr1">Status</span></span> `~/_work/DataDrivenDiffEq.jl/DataDrivenDiffEq.jl/docs/Project.toml`
   <span class="sgr90">[3c9adf31] </span>DataDrivenDMD v0.1.11 `~/_work/DataDrivenDiffEq.jl/DataDrivenDiffEq.jl/lib/DataDrivenDMD`
-  <span class="sgr90">[2445eb08] </span>DataDrivenDiffEq v1.16.7 `~/_work/DataDrivenDiffEq.jl/DataDrivenDiffEq.jl`
+  <span class="sgr90">[2445eb08] </span>DataDrivenDiffEq v1.16.8 `~/_work/DataDrivenDiffEq.jl/DataDrivenDiffEq.jl`
   <span class="sgr90">[47881146] </span>DataDrivenLux v0.3.3 `~/_work/DataDrivenDiffEq.jl/DataDrivenDiffEq.jl/lib/DataDrivenLux`
   <span class="sgr90">[7fed8a53] </span>DataDrivenSR v0.1.11 `~/_work/DataDrivenDiffEq.jl/DataDrivenDiffEq.jl/lib/DataDrivenSR`
   <span class="sgr90">[5b588203] </span>DataDrivenSparse v0.2.4 `~/_work/DataDrivenDiffEq.jl/DataDrivenDiffEq.jl/lib/DataDrivenSparse`
@@ -115,15 +115,15 @@ Pkg.add(&quot;DataDrivenSR&quot;)</code></pre><h2 id="Contributing"><a class="do
   <span class="sgr90">[2913bbd2] </span>StatsBase v0.34.14
   <span class="sgr90">[8254be44] </span>SymbolicRegression v2.8.0
   <span class="sgr90">[0c5d862f] </span>Symbolics v7.56.2
-  <span class="sgr90">[37e2e46d] </span>LinearAlgebra v1.13.0</code></pre></details><details><summary>and using this machine and Julia version.</summary><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Julia Version 1.13.5
-Commit f7631d18750 (2026-12-10 07:42 UTC)
+  <span class="sgr90">[37e2e46d] </span>LinearAlgebra v1.13.0</code></pre></details><details><summary>and using this machine and Julia version.</summary><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Julia Version 1.13.6
+Commit e9123f2d814 (2026-12-28 16:20 UTC)
 Build Info:
   Official https://julialang.org release
 Platform Info:
   OS: Linux (x86_64-linux-gnu)
-  CPU: 112 × AMD EPYC 7663 56-Core Processor
+  CPU: 40 × Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz
   WORD_SIZE: 64
-  LLVM: libLLVM-20.1.8 (ORCJIT, znver3)
+  LLVM: libLLVM-20.1.8 (ORCJIT, skylake-avx512)
   GC: Built with stock GC
 Threads: 1 default, 1 interactive, 1 GC (on 4 virtual cores)
 Environment:
@@ -178,7 +178,7 @@ Environment:
   <span class="sgr90">[5a033b19] </span>CurveFit v1.11.6
   <span class="sgr90">[9a962f9c] </span>DataAPI v1.16.0
   <span class="sgr90">[3c9adf31] </span>DataDrivenDMD v0.1.11 `~/_work/DataDrivenDiffEq.jl/DataDrivenDiffEq.jl/lib/DataDrivenDMD`
-  <span class="sgr90">[2445eb08] </span>DataDrivenDiffEq v1.16.7 `~/_work/DataDrivenDiffEq.jl/DataDrivenDiffEq.jl`
+  <span class="sgr90">[2445eb08] </span>DataDrivenDiffEq v1.16.8 `~/_work/DataDrivenDiffEq.jl/DataDrivenDiffEq.jl`
   <span class="sgr90">[47881146] </span>DataDrivenLux v0.3.3 `~/_work/DataDrivenDiffEq.jl/DataDrivenDiffEq.jl/lib/DataDrivenLux`
   <span class="sgr90">[7fed8a53] </span>DataDrivenSR v0.1.11 `~/_work/DataDrivenDiffEq.jl/DataDrivenDiffEq.jl/lib/DataDrivenSR`
   <span class="sgr90">[5b588203] </span>DataDrivenSparse v0.2.4 `~/_work/DataDrivenDiffEq.jl/DataDrivenDiffEq.jl/lib/DataDrivenSparse`
@@ -186,7 +186,7 @@ Environment:
   <span class="sgr90">[864edb3b] </span>DataStructures v0.19.7
   <span class="sgr90">[e2d170a0] </span>DataValueInterfaces v1.0.0
   <span class="sgr90">[8bb1440f] </span>DelimitedFiles v1.9.1
-  <span class="sgr90">[2b5f629d] </span>DiffEqBase v7.23.5
+  <span class="sgr90">[2b5f629d] </span>DiffEqBase v7.23.6
   <span class="sgr90">[459566f4] </span>DiffEqCallbacks v4.20.3
   <span class="sgr90">[163ba53b] </span>DiffResults v1.1.0
 <span class="sgr32">⌃</span> <span class="sgr90">[b552c78f] </span>DiffRules v1.17.0
@@ -247,7 +247,7 @@ Environment:
 <span class="sgr32">⌃</span> <span class="sgr90">[63c18a36] </span>KernelAbstractions v0.9.48
   <span class="sgr90">[ba0b0d4f] </span>Krylov v0.10.14
   <span class="sgr90">[2faa5264] </span>LHLFactorization v2.6.0
-  <span class="sgr90">[929cbde3] </span>LLVM v10.14.1
+  <span class="sgr90">[929cbde3] </span>LLVM v10.14.3
   <span class="sgr90">[b964fa9f] </span>LaTeXStrings v1.4.1
 <span class="sgr33">⌅</span> <span class="sgr90">[23fbe1c1] </span>Latexify v0.16.18
   <span class="sgr90">[0e77f7df] </span>LazilyInitializedFields v1.3.0
@@ -340,7 +340,7 @@ Environment:
   <span class="sgr90">[0bca4576] </span>SciMLBase v3.63.10
   <span class="sgr90">[19f34311] </span>SciMLJacobianOperators v0.1.21
   <span class="sgr90">[a6db7da4] </span>SciMLLogging v2.1.2
-  <span class="sgr90">[c0aeaf25] </span>SciMLOperators v1.31.2
+  <span class="sgr90">[c0aeaf25] </span>SciMLOperators v1.32.0
   <span class="sgr90">[431bcebd] </span>SciMLPublic v1.3.1
   <span class="sgr90">[53ae85a6] </span>SciMLStructures v1.10.7
   <span class="sgr90">[30f210dd] </span>ScientificTypesBase v3.1.0
@@ -431,7 +431,7 @@ Environment:
   <span class="sgr90">[856f044c] </span>MKL_jll v2025.2.0+0
   <span class="sgr90">[e7412a2a] </span>Ogg_jll v1.3.6+0
   <span class="sgr90">[6cdc7f73] </span>OpenBLASConsistentFPCSR_jll v0.3.34+0
-  <span class="sgr90">[9bd350c2] </span>OpenSSH_jll v10.6.2+0
+  <span class="sgr90">[9bd350c2] </span>OpenSSH_jll v10.7.1+0
   <span class="sgr90">[efe28fd5] </span>OpenSpecFun_jll v0.5.6+0
   <span class="sgr90">[91d4177d] </span>Opus_jll v1.6.1+0
   <span class="sgr90">[36c8627f] </span>Pango_jll v1.58.3+0
@@ -492,7 +492,7 @@ Environment:
   <span class="sgr90">[2a0f44e3] </span>Base64 v1.11.0
   <span class="sgr90">[ade2ca70] </span>Dates v1.11.0
   <span class="sgr90">[8ba89e20] </span>Distributed v1.11.0
-  <span class="sgr90">[f43a241f] </span>Downloads v1.7.0
+  <span class="sgr90">[f43a241f] </span>Downloads v1.7.1
   <span class="sgr90">[7b1f6079] </span>FileWatching v1.11.0
   <span class="sgr90">[9fa8497b] </span>Future v1.11.0
   <span class="sgr90">[b77e0a4c] </span>InteractiveUtils v1.11.0
@@ -522,18 +522,18 @@ Environment:
   <span class="sgr90">[cf7118a7] </span>UUIDs v1.11.0
   <span class="sgr90">[4ec0a83e] </span>Unicode v1.11.0
   <span class="sgr90">[e66e0078] </span>CompilerSupportLibraries_jll v1.5.5+2
-  <span class="sgr90">[deac9b47] </span>LibCURL_jll v8.23.0+0
-  <span class="sgr90">[e37daf67] </span>LibGit2_jll v1.9.7+0
+  <span class="sgr90">[deac9b47] </span>LibCURL_jll v8.24.0+0
+  <span class="sgr90">[e37daf67] </span>LibGit2_jll v1.9.8+0
   <span class="sgr90">[29816b5a] </span>LibSSH2_jll v1.11.104+0
   <span class="sgr90">[14a3606d] </span>MozillaCACerts_jll v2026.12.3
   <span class="sgr90">[4536629a] </span>OpenBLAS_jll v0.3.30+1
   <span class="sgr90">[05823500] </span>OpenLibm_jll v0.8.7+0
-  <span class="sgr90">[458c3c95] </span>OpenSSL_jll v3.5.10+0
-  <span class="sgr90">[efcefdf7] </span>PCRE2_jll v10.49.1+0
+  <span class="sgr90">[458c3c95] </span>OpenSSL_jll v3.5.1001+0
+  <span class="sgr90">[efcefdf7] </span>PCRE2_jll v10.50.0
   <span class="sgr90">[bea87d4a] </span>SuiteSparse_jll v7.10.1+0
   <span class="sgr90">[83775a58] </span>Zlib_jll v1.4.0+0
   <span class="sgr90">[3161d3a3] </span>Zstd_jll v1.6.0+1
   <span class="sgr90">[8e850b90] </span>libblastrampoline_jll v5.15.0+0
-  <span class="sgr90">[8e850ede] </span>nghttp2_jll v1.70.0+0
+  <span class="sgr90">[8e850ede] </span>nghttp2_jll v1.72.0+0
   <span class="sgr90">[3f19e933] </span>p7zip_jll v17.8.5+0
-<span class="sgr36"><span class="sgr1">Info</span></span> Packages marked with <span class="sgr32">⌃</span> and <span class="sgr33">⌅</span> have new versions available. Those with <span class="sgr32">⌃</span> may be upgradable, but those with <span class="sgr33">⌅</span> are restricted by compatibility constraints from upgrading. To see why use `status --outdated -m`</code></pre></details><p>You can also download the <a href="https://github.com/SciML/DataDrivenDiffEq.jl/tree/gh-pages/v1.16.7/assets/Manifest.toml">manifest</a> file and the <a href="https://github.com/SciML/DataDrivenDiffEq.jl/tree/gh-pages/v1.16.7/assets/Project.toml">project</a> file.</p></article><nav class="docs-footer"><a class="docs-footer-nextpage" href="problems/">Problems »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Monday 28 December 2026 18:56">Monday 28 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+<span class="sgr36"><span class="sgr1">Info</span></span> Packages marked with <span class="sgr32">⌃</span> and <span class="sgr33">⌅</span> have new versions available. Those with <span class="sgr32">⌃</span> may be upgradable, but those with <span class="sgr33">⌅</span> are restricted by compatibility constraints from upgrading. To see why use `status --outdated -m`</code></pre></details><p>You can also download the <a href="https://github.com/SciML/DataDrivenDiffEq.jl/tree/gh-pages/v1.16.8/assets/Manifest.toml">manifest</a> file and the <a href="https://github.com/SciML/DataDrivenDiffEq.jl/tree/gh-pages/v1.16.8/assets/Project.toml">project</a> file.</p></article><nav class="docs-footer"><a class="docs-footer-nextpage" href="problems/">Problems »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 29 December 2026 00:29">Tuesday 29 December 2026</span>. Using Julia version 1.13.6.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
