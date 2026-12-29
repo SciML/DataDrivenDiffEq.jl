@@ -20,7 +20,7 @@ rng = StableRNG(42)
     @testset "Groundtruth" begin
         prob = DiscreteDataDrivenProblem(X, t = 1:11)
 
-        for alg in [DMDPINV(), DMDSVD(), TOTALDMD()]
+        for alg in [DMDPINV(), DMDSVD(), TOTALDMD(), FBDMD()]
             res = solve(prob, alg)
             @test rss(res) <= 1.0e-2
             @test r2(res) ≈ 0.95 atol = 5.0e-1
@@ -67,7 +67,7 @@ end
     @testset "Groundtruth" begin
         prob = DataDrivenProblem(sol)
 
-        for alg in [DMDPINV(), DMDSVD(), TOTALDMD()]
+        for alg in [DMDPINV(), DMDSVD(), TOTALDMD(), FBDMD()]
             res = solve(prob, alg)
             @test rss(res) <= 1.0e-2
             @test r2(res) ≈ 0.95 atol = 5.0e-1
