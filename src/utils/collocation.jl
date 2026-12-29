@@ -262,9 +262,13 @@ function collocate_data(data, tpoints, kernel = TriangularKernel(); crop = false
     e1 = [_one; _zero]
     e2 = [_zero; _one; _zero]
     n = length(tpoints)
+    channels = size(data, 1)
+    # Forming the weighted moments pays off only for few channels and can overflow in Float16.
+    narrow_rhs = channels <= 8 && channels < n &&
+        promote_type(eltype(tpoints), eltype(data)) !== Float16
     h = (n^(-1 / 5)) * (n^(-3 / 35)) * ((log(n))^(-1 / 16))
 
-    Wd = similar(data, n, size(data, 1))
+    Wd = similar(data, n, channels)
     WT1 = similar(data, n, 2)
     WT2 = similar(data, n, 3)
     x = map(tpoints) do _t
@@ -274,7 +278,10 @@ function collocate_data(data, tpoints, kernel = TriangularKernel(); crop = false
         mul!(Wd, W, data')
         mul!(WT1, W, T1)
         mul!(WT2, W, T2)
-        (e2' * ((T2' * WT2) \ T2')) * Wd, (e1' * ((T1' * WT1) \ T1')) * Wd
+        if narrow_rhs
+            return e2' * ((T2' * WT2) \ (T2' * Wd)), e1' * ((T1' * WT1) \ (T1' * Wd))
+        end
+        return (e2' * ((T2' * WT2) \ T2')) * Wd, (e1' * ((T1' * WT1) \ T1')) * Wd
     end
     estimated_derivative = reduce(hcat, transpose.(first.(x)))
     estimated_solution = reduce(hcat, transpose.(last.(x)))

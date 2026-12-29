@@ -83,3 +83,43 @@ end
         @test x̂ ≈ x atol = 1.0e-1 rtol = 1.0e-1
     end
 end
+
+@testset "Multichannel kernel collocation" begin
+    for T in (Float32, Float64)
+        t = collect(range(zero(T), T(2); length = 101)) .^ 2 ./ 2
+        u = permutedims(hcat(1 .+ 2 .* t, 3 .- t, t .^ 2))
+        du = permutedims(hcat(fill(T(2), length(t)), fill(T(-1), length(t)), 2 .* t))
+
+        for kernel in (GaussianKernel(), EpanechnikovKernel())
+            du_est, u_est, t_est = collocate_data(u, t, kernel)
+            @test du_est ≈ du
+            @test u_est[1:2, :] ≈ u[1:2, :]
+            @test t_est === t
+        end
+    end
+
+    @test_throws BoundsError collocate_data(zeros(1, 0), Float64[], GaussianKernel())
+    @test_throws SingularException collocate_data(ones(1, 3), [0.0, 1.0, 2.0], QuarticKernel())
+end
+
+@testset "Float16 kernel collocation" begin
+    t = collect(range(Float16(0), Float16(2); length = 201))
+    u = fill(Float16(1024), 1, 201)
+    du_est, u_est, _ = collocate_data(u, t, GaussianKernel())
+    @test all(isfinite, du_est)
+    @test all(isfinite, u_est)
+    @test u_est[1, 101] ≈ Float16(1024)
+end
+
+@testset "Near-square kernel collocation" begin
+    t = collect(range(0.0, 2.0; length = 65))
+    slopes = collect(range(-2.0, 2.0; length = 62))
+    u = 1 .+ slopes .* transpose(t)
+    du = repeat(slopes, 1, length(t))
+    for kernel in (GaussianKernel(), EpanechnikovKernel())
+        du_est, u_est, t_est = collocate_data(u, t, kernel)
+        @test du_est ≈ du
+        @test u_est ≈ u
+        @test t_est === t
+    end
+end

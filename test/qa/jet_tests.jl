@@ -56,6 +56,12 @@ using Test
         @test_opt target_modules = (DataDrivenDiffEq,) method(u, t)
     end
 
+    @testset "Kernel collocation type stability" begin
+        t = collect(range(0.0, 2.0; length = 101))
+        u = permutedims(hcat(t, t .^ 2))
+        @test_opt target_modules = (DataDrivenDiffEq,) collocate_data(u, t, GaussianKernel())
+    end
+
     @testset "Internal constructor type stability" begin
         # Test the internal type-stable constructor directly
         X = rand(2, 10)
